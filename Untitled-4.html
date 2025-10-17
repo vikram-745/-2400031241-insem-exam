@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Counter</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 40px; }
+    .counter-value { font-size: 2em; margin: 20px; }
+    button { margin: 5px; padding: 10px 20px; font-size: 1em; border: none; border-radius: 5px; }
+    .inc { background-color: #4caf50; color: white; }
+    .dec { background-color: #f44336; color: white; }
+    .reset { background-color: #2196f3; color: white; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script>
+    const { useState } = React;
+
+    function Counter() {
+      const [count, setCount] = useState(0);
+
+      return (
+        React.createElement('div', null,
+          React.createElement('div', {className: 'counter-value'}, 'Counter: ' + count),
+          React.createElement('button', {className: 'inc', onClick: () => setCount(count + 1)}, 'Increment'),
+          React.createElement('button', {className: 'dec', onClick: () => setCount(count - 1)}, 'Decrement'),
+          React.createElement('button', {className: 'reset', onClick: () => setCount(0)}, 'Reset')
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Counter));
+  </script>
+</body>
+</html>
